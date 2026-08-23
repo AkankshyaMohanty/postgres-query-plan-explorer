@@ -1,0 +1,3 @@
+import type { RiskLabel } from "../types";
+const style: Record<RiskLabel,string> = {Low:"border-emerald-400 text-emerald-700",Medium:"border-amber-400 text-amber-700",High:"border-orange-400 text-orange-700",Critical:"border-red-400 text-red-700"};
+export default function RiskScore({score,label}:{score:number;label:RiskLabel}) {return <div className="flex items-center gap-4"><div className={`grid size-20 place-items-center rounded-full border-[7px] bg-white text-2xl font-bold ${style[label]}`}>{score}</div><div><p className="text-xs font-bold uppercase tracking-[.16em] text-slate-400">Performance risk</p><p className="mt-2 text-lg font-bold text-slate-950">{label}</p><p className="mt-1 text-xs text-slate-500">Heuristic score from 0–100</p></div></div>}
